@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "DungGeunMo";
+  src: url("https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/DungGeunMo.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-game: "DungGeunMo", "Jua", "Gowun Dodum", sans-serif;
+  --color-sky-day: #bfe3ff;
+  --color-ground: #2b4468;
+  --color-night: #10162a;
+  --color-night-text: #dbe4f8;
+  --color-panel: #35405c;
+  --color-panel-light: #46536f;
+  --color-panel-line: #97a8c8;
+  --color-inset: #1c2438;
+  --color-inset-line: #0e1425;
+  --color-ink: #e9eefb;
+  --color-ink-dim: #9fb0d0;
+  --color-pill: #4d7fd9;
+  --color-pill-line: #2c5cb4;
+  --color-gold: #ffce3d;
+  --color-gold-deep: #d29b1d;
+  --color-gold-ink: #573f06;
+  --color-lime: #8fdc4a;
+  --color-lime-ink: #1f3b0c;
+  --color-cyan-glow: #6ee7f2;
+  --color-soul: #a44df0;
+}
+
+body {
+  font-family: var(--font-game);
+}
+
+@layer components {
+  .panel {
+    @apply rounded-xl border-2 border-panel-line bg-panel text-ink shadow-[0_4px_0_rgba(0,0,0,0.25)];
+  }
+  .panel-title {
+    @apply relative flex items-center justify-center rounded-t-[10px] border-b-2 border-inset-line bg-panel-light px-8 py-1.5 font-game text-[13px] tracking-[0.15em] text-ink;
+  }
+  .panel-body {
+    @apply p-3;
+  }
+  .pill {
+    @apply inline-flex items-center justify-center rounded-full border-b-2 border-pill-line bg-pill px-2.5 py-0.5 font-game text-xs text-white;
+  }
+  .inset {
+    @apply rounded-md border-2 border-inset-line bg-inset px-2 py-1;
+  }
+  .band {
+    @apply rounded-md bg-lime px-2 py-0.5 text-center font-game text-xs text-lime-ink;
+  }
+  .btn-gold {
+    @apply inline-block cursor-pointer rounded-lg border-2 border-gold-deep bg-gold px-4 py-1.5 text-center font-game text-sm text-gold-ink transition hover:brightness-105 active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-navy {
+    @apply inline-block cursor-pointer rounded-lg border-2 border-inset-line bg-inset px-4 py-1.5 text-center font-game text-sm text-ink transition hover:bg-panel-light active:translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .input-game {
+    @apply w-full rounded-md border-2 border-inset-line bg-inset px-3 py-2 font-game text-sm text-ink outline-none placeholder:text-ink-dim/70 focus:border-cyan-glow;
+  }
+}
